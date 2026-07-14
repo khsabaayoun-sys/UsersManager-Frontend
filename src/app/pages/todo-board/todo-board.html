@@ -1,0 +1,5 @@
+<div class="todo-board">
+    <app-todo-section title="Pending" subtitle="Tasks still waiting" [todos]="pendingTodos" (statusChanged)="statusChanged.emit($event)" />
+
+    <app-todo-section title="Completed" subtitle="Finished tasks" [todos]="completedTodos" (statusChanged)="statusChanged.emit($event)" />
+</div>

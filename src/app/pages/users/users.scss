@@ -1,0 +1,25 @@
+.user-form {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 2rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.field input {
+    width: 100%;
+}
+
+.field:last-of-type {
+    flex: 0 0 120px;
+}
+
+.user-form button {
+    height: 42px;
+    width: 140px;
+}

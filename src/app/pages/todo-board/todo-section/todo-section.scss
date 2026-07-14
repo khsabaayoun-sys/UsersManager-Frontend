@@ -1,0 +1,58 @@
+.todo-column {
+    min-width: 0;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    background: var(--surface-ground);
+    overflow: hidden;
+}
+
+.todo-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--surface-card);
+}
+
+.todo-column-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-color);
+}
+
+.todo-column-header span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-color-secondary);
+}
+
+.todo-column-header strong {
+    min-width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--surface-100);
+    color: var(--text-color-secondary);
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-height: 24rem;
+    padding: 1rem;
+}
+
+.todo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 10rem;
+    border: 1px dashed var(--surface-border);
+    border-radius: 8px;
+    color: var(--text-color-secondary);
+}

@@ -1,0 +1,42 @@
+.todos-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.todos-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.todos-header h1 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.6rem;
+}
+
+.todos-header p {
+    margin: 0.35rem 0 0;
+    color: var(--text-color-secondary);
+}
+
+.todos-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+    .todos-header {
+        flex-direction: column;
+    }
+
+    .todos-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

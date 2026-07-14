@@ -1,0 +1,25 @@
+<p-toast />
+
+<section class="todos-page">
+    <header class="todos-header">
+        <div>
+            <h1>ToDo Status Board</h1>
+            <p>Select a user to load their todos. The parent page passes those todos into the board child component.</p>
+        </div>
+
+        <div class="todos-actions">
+            <p-select
+                [(ngModel)]="selectedUserId"
+                [options]="users"
+                optionLabel="firstName"
+                optionValue="id"
+                placeholder="Select User"
+                appendTo="body"
+                (onChange)="loadTodos()"
+            />
+            <p-button label="Refresh" icon="pi pi-refresh" severity="secondary" [loading]="isLoading" [disabled]="!selectedUserId" (onClick)="loadTodos()" />
+        </div>
+    </header>
+
+    <app-todo-board [todos]="todos()" [isLoading]="isLoading" (statusChanged)="toggleStatus($event)" />
+</section>

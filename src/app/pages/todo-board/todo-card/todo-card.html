@@ -1,0 +1,17 @@
+<article class="todo-card" [class.todo-card-completed]="todo.isCompleted">
+    <div class="todo-card-top">
+        <p-tag [value]="todo.priority || 'Normal'" [severity]="getPrioritySeverity(todo.priority)" />
+        <span>#{{ todo.id }}</span>
+    </div>
+
+    <h3>{{ todo.title }}</h3>
+
+    @if (todo.description) {
+        <p>{{ todo.description }}</p>
+    }
+
+    <div class="todo-card-footer">
+        <span>User {{ todo.userId }}</span>
+        <p-button [label]="actionLabel" [icon]="actionIcon" size="small" [severity]="actionSeverity" outlined (onClick)="statusChanged.emit(todo)" />
+    </div>
+</article>

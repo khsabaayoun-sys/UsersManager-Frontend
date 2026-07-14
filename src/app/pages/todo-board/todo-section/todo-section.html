@@ -1,0 +1,17 @@
+<section class="todo-column">
+    <header class="todo-column-header">
+        <div>
+            <h2>{{ title }}</h2>
+            <span>{{ subtitle }}</span>
+        </div>
+        <strong>{{ todos.length }}</strong>
+    </header>
+
+    <div class="todo-list">
+        @for (todo of todos; track todo.id) {
+            <app-todo-card [todo]="todo" (statusChanged)="statusChanged.emit($event)" />
+        } @empty {
+            <div class="todo-empty">No {{ title.toLowerCase() }} todos</div>
+        }
+    </div>
+</section>

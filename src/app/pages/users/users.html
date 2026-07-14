@@ -1,0 +1,52 @@
+<div class="user-form">
+    <div class="field">
+        <label>First Name</label>
+        <input pInputText [(ngModel)]="user.firstName" />
+    </div>
+
+    <div class="field">
+        <label>Last Name</label>
+        <input pInputText [(ngModel)]="user.lastName" />
+    </div>
+
+    <div class="field">
+        <label>Email</label>
+        <input pInputText [(ngModel)]="user.email" />
+    </div>
+
+    <div class="field">
+        <label>Age</label>
+        <input pInputText type="number" [(ngModel)]="user.age" />
+    </div>
+
+    <button pButton type="button" label="Add" icon="pi pi-plus" (click)="addUser()"></button>
+</div>
+<div class="mt-4">
+    <div *ngIf="users.length === 0" class="text-center text-gray-500">Loading users...</div>
+
+    <p-table *ngIf="users.length > 0" [value]="users">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Id</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-user>
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.firstName }}</td>
+                <td>{{ user.lastName }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.age }}</td>
+                <td>
+                    <button pButton type="button" icon="pi pi-trash" severity="danger" label="Delete" (click)="deleteUser(user.id)"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

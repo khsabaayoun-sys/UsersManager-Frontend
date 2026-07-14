@@ -1,0 +1,12 @@
+.todo-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .todo-board {
+        grid-template-columns: 1fr;
+    }
+}
